@@ -1,0 +1,39 @@
+VIRTUALWORKS – TASK 2: HEALTHCARE DATA VISUALIZATION
+
+Dataset: hospital_admissions_clean.csv (Task 1 cleaned dataset)
+Total cleaned admissions: 1,960
+Age records used in histogram: 1,945 (missing ages excluded)
+Average recorded age: 42.09 years
+Median recorded age: 43 years
+Recorded age range: 0–92 years
+
+CHART INSIGHTS
+1. Disease distribution: Type 2 diabetes is the most common diagnosis (269 admissions). The next most common diagnoses are:
+   - Type 2 diabetes: 269
+   - Hypertension: 250
+   - Gastroenteritis: 164
+   - Pneumonia: 163
+   - Fracture: 162
+
+2. Age distribution: The average recorded patient age is 42.09 years and the median is 43 years. The histogram shows how admissions are spread across age groups. Missing age values were excluded from this chart.
+
+3. Gender distribution: Male = 1020 (52.0%), Female = 940 (48.0%). The dataset has a slightly higher number of male admissions.
+
+4. Medication usage: Paracetamol is the most frequently recorded medicine (209 admissions). Top 5 medicines:
+   - Paracetamol: 209
+   - Amlodipine: 132
+   - Telmisartan: 118
+   - Azithromycin: 111
+   - Ceftriaxone: 103
+
+THREE MOST IMPORTANT PATTERNS
+1. Type 2 diabetes and hypertension are the two most frequent diagnoses in the cleaned admissions dataset.
+2. Male admissions (1,020) are slightly higher than female admissions (940).
+3. Paracetamol is the most frequently recorded medicine, followed by Amlodipine and Telmisartan.
+
+METHOD
+- Used the cleaned Task 1 CSV.
+- Counted diagnosis, gender and medicine categories using value counts.
+- Excluded missing age values from the age histogram and mean/median calculations.
+- Disease and medication bar charts are ordered from highest to lowest.
+- All records are synthetic learning data, not real patient records.
