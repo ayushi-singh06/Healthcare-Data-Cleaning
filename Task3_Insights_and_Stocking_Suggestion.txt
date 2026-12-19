@@ -1,0 +1,68 @@
+VIRTUALWORKS TASK 3 – PHARMACY SALES & DRUG ANALYSIS
+DATA NOTE: Illustrative synthetic sample data, not actual pharmacy transactions. The official VirtualWorks pharmacy_sales_2025.csv was not present in the files available for this work. The task permits building a 12-month sample.
+
+Dataset: 180 rows (15 medicines × 12 months), Jan-Dec 2025.
+Revenue = Units_Sold × Unit_Price_INR.
+Total units: 95,778
+Total revenue: ₹2,019,102
+Top by units: Paracetamol 500 mg (12,259 units)
+Top by revenue: Paracetamol 500 mg (₹220,662)
+Best month: 2025-12 (₹191,134)
+Lowest month: 2025-02 (₹142,074)
+
+TOP 10 BY UNITS
+          Medicine  Units_Sold
+Paracetamol 500 mg       12259
+  Cetirizine 10 mg        9023
+  Metformin 500 mg        8497
+  Ibuprofen 400 mg        7988
+  Omeprazole 20 mg        7116
+   Amlodipine 5 mg        6751
+     Crocin 500 mg        6707
+   Glycomet 500 mg        5743
+        ORS Sachet        5592
+ Telmisartan 40 mg        5375
+
+TOP 10 BY REVENUE
+           Medicine  Revenue_INR
+ Paracetamol 500 mg       220662
+        Azee 500 mg       206856
+   Ibuprofen 400 mg       175736
+      Crocin 500 mg       167675
+Azithromycin 500 mg       167580
+ Amoxicillin 500 mg       162208
+  Telmisartan 40 mg       150500
+              Pan-D       131808
+   Omeprazole 20 mg       113856
+         ORS Sachet       111840
+
+MONTHLY REVENUE AND MOM GROWTH
+  Month  Units_Sold  Revenue_INR  MoM_Growth_%
+2025-01        6967       145758           NaN
+2025-02        6776       142074         -2.53
+2025-03        7051       148705          4.67
+2025-04        7519       157317          5.79
+2025-05        7789       162548          3.33
+2025-06        8252       175038          7.68
+2025-07        8902       188711          7.81
+2025-08        8712       185230         -1.84
+2025-09        8042       171320         -7.51
+2025-10        7995       168258         -1.79
+2025-11        8674       183009          8.77
+2025-12        9099       191134          4.44
+
+BRANDED VS GENERIC
+   Type  Units_Sold  Revenue_INR  Unit_Share_%  Revenue_Share_%  Average_Price_INR
+Branded       24118       678554         25.18            33.61              28.13
+Generic       71660      1340548         74.82            66.39              18.71
+
+THREE FINDINGS
+1. Paracetamol 500 mg is the highest-volume medicine in the sample (12,259 units).
+2. 2025-12 has the highest revenue and 2025-02 the lowest revenue; review demand and seasonal patterns.
+3. Generic medicines contribute 74.8% of units and 66.4% of revenue; branded medicines contribute 25.2% of units and 33.6% of revenue.
+
+STOCKING SUGGESTION
+Maintain a reliable minimum stock and reorder point for the highest-volume medicines, especially Paracetamol 500 mg. Set reorder quantities using recent sales, supplier lead time and expiry dates. Keep slower-moving items at leaner stock levels and review them regularly.
+
+METHOD
+MoM growth = (current month revenue - previous month revenue) / previous month revenue × 100. January has no MoM value because there is no previous month.

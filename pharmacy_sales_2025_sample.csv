@@ -1,0 +1,181 @@
+Month,Medicine,Category,Type,Units_Sold,Unit_Price_INR,Revenue_INR
+2025-01,Paracetamol 500 mg,Analgesic,Generic,902,18,16236
+2025-01,Crocin 500 mg,Analgesic,Branded,481,25,12025
+2025-01,Ibuprofen 400 mg,Analgesic,Generic,555,22,12210
+2025-01,Azithromycin 500 mg,Antibiotic,Generic,276,42,11592
+2025-01,Azee 500 mg,Antibiotic,Branded,219,68,14892
+2025-01,Amoxicillin 500 mg,Antibiotic,Generic,367,32,11744
+2025-01,Cetirizine 10 mg,Antihistamine,Generic,685,8,5480
+2025-01,Okacet 10 mg,Antihistamine,Branded,336,14,4704
+2025-01,Amlodipine 5 mg,Antihypertensive,Generic,487,12,5844
+2025-01,Telmisartan 40 mg,Antihypertensive,Generic,382,28,10696
+2025-01,Glycomet 500 mg,Antidiabetic,Branded,415,19,7885
+2025-01,Metformin 500 mg,Antidiabetic,Generic,635,10,6350
+2025-01,Omeprazole 20 mg,Gastrointestinal,Generic,543,16,8688
+2025-01,Pan-D,Gastrointestinal,Branded,311,32,9952
+2025-01,ORS Sachet,Rehydration,Generic,373,20,7460
+2025-02,Paracetamol 500 mg,Analgesic,Generic,832,18,14976
+2025-02,Crocin 500 mg,Analgesic,Branded,463,25,11575
+2025-02,Ibuprofen 400 mg,Analgesic,Generic,577,22,12694
+2025-02,Azithromycin 500 mg,Antibiotic,Generic,274,42,11508
+2025-02,Azee 500 mg,Antibiotic,Branded,212,68,14416
+2025-02,Amoxicillin 500 mg,Antibiotic,Generic,363,32,11616
+2025-02,Cetirizine 10 mg,Antihistamine,Generic,641,8,5128
+2025-02,Okacet 10 mg,Antihistamine,Branded,315,14,4410
+2025-02,Amlodipine 5 mg,Antihypertensive,Generic,502,12,6024
+2025-02,Telmisartan 40 mg,Antihypertensive,Generic,387,28,10836
+2025-02,Glycomet 500 mg,Antidiabetic,Branded,401,19,7619
+2025-02,Metformin 500 mg,Antidiabetic,Generic,628,10,6280
+2025-02,Omeprazole 20 mg,Gastrointestinal,Generic,518,16,8288
+2025-02,Pan-D,Gastrointestinal,Branded,287,32,9184
+2025-02,ORS Sachet,Rehydration,Generic,376,20,7520
+2025-03,Paracetamol 500 mg,Analgesic,Generic,884,18,15912
+2025-03,Crocin 500 mg,Analgesic,Branded,496,25,12400
+2025-03,Ibuprofen 400 mg,Analgesic,Generic,572,22,12584
+2025-03,Azithromycin 500 mg,Antibiotic,Generic,298,42,12516
+2025-03,Azee 500 mg,Antibiotic,Branded,220,68,14960
+2025-03,Amoxicillin 500 mg,Antibiotic,Generic,377,32,12064
+2025-03,Cetirizine 10 mg,Antihistamine,Generic,655,8,5240
+2025-03,Okacet 10 mg,Antihistamine,Branded,350,14,4900
+2025-03,Amlodipine 5 mg,Antihypertensive,Generic,490,12,5880
+2025-03,Telmisartan 40 mg,Antihypertensive,Generic,418,28,11704
+2025-03,Glycomet 500 mg,Antidiabetic,Branded,417,19,7923
+2025-03,Metformin 500 mg,Antidiabetic,Generic,661,10,6610
+2025-03,Omeprazole 20 mg,Gastrointestinal,Generic,519,16,8304
+2025-03,Pan-D,Gastrointestinal,Branded,319,32,10208
+2025-03,ORS Sachet,Rehydration,Generic,375,20,7500
+2025-04,Paracetamol 500 mg,Analgesic,Generic,963,18,17334
+2025-04,Crocin 500 mg,Analgesic,Branded,500,25,12500
+2025-04,Ibuprofen 400 mg,Analgesic,Generic,601,22,13222
+2025-04,Azithromycin 500 mg,Antibiotic,Generic,314,42,13188
+2025-04,Azee 500 mg,Antibiotic,Branded,228,68,15504
+2025-04,Amoxicillin 500 mg,Antibiotic,Generic,386,32,12352
+2025-04,Cetirizine 10 mg,Antihistamine,Generic,719,8,5752
+2025-04,Okacet 10 mg,Antihistamine,Branded,341,14,4774
+2025-04,Amlodipine 5 mg,Antihypertensive,Generic,543,12,6516
+2025-04,Telmisartan 40 mg,Antihypertensive,Generic,422,28,11816
+2025-04,Glycomet 500 mg,Antidiabetic,Branded,439,19,8341
+2025-04,Metformin 500 mg,Antidiabetic,Generic,689,10,6890
+2025-04,Omeprazole 20 mg,Gastrointestinal,Generic,548,16,8768
+2025-04,Pan-D,Gastrointestinal,Branded,320,32,10240
+2025-04,ORS Sachet,Rehydration,Generic,506,20,10120
+2025-05,Paracetamol 500 mg,Analgesic,Generic,951,18,17118
+2025-05,Crocin 500 mg,Analgesic,Branded,542,25,13550
+2025-05,Ibuprofen 400 mg,Analgesic,Generic,653,22,14366
+2025-05,Azithromycin 500 mg,Antibiotic,Generic,315,42,13230
+2025-05,Azee 500 mg,Antibiotic,Branded,236,68,16048
+2025-05,Amoxicillin 500 mg,Antibiotic,Generic,392,32,12544
+2025-05,Cetirizine 10 mg,Antihistamine,Generic,754,8,6032
+2025-05,Okacet 10 mg,Antihistamine,Branded,378,14,5292
+2025-05,Amlodipine 5 mg,Antihypertensive,Generic,546,12,6552
+2025-05,Telmisartan 40 mg,Antihypertensive,Generic,423,28,11844
+2025-05,Glycomet 500 mg,Antidiabetic,Branded,464,19,8816
+2025-05,Metformin 500 mg,Antidiabetic,Generic,714,10,7140
+2025-05,Omeprazole 20 mg,Gastrointestinal,Generic,597,16,9552
+2025-05,Pan-D,Gastrointestinal,Branded,332,32,10624
+2025-05,ORS Sachet,Rehydration,Generic,492,20,9840
+2025-06,Paracetamol 500 mg,Analgesic,Generic,1077,18,19386
+2025-06,Crocin 500 mg,Analgesic,Branded,585,25,14625
+2025-06,Ibuprofen 400 mg,Analgesic,Generic,693,22,15246
+2025-06,Azithromycin 500 mg,Antibiotic,Generic,346,42,14532
+2025-06,Azee 500 mg,Antibiotic,Branded,268,68,18224
+2025-06,Amoxicillin 500 mg,Antibiotic,Generic,436,32,13952
+2025-06,Cetirizine 10 mg,Antihistamine,Generic,736,8,5888
+2025-06,Okacet 10 mg,Antihistamine,Branded,371,14,5194
+2025-06,Amlodipine 5 mg,Antihypertensive,Generic,561,12,6732
+2025-06,Telmisartan 40 mg,Antihypertensive,Generic,451,28,12628
+2025-06,Glycomet 500 mg,Antidiabetic,Branded,487,19,9253
+2025-06,Metformin 500 mg,Antidiabetic,Generic,727,10,7270
+2025-06,Omeprazole 20 mg,Gastrointestinal,Generic,614,16,9824
+2025-06,Pan-D,Gastrointestinal,Branded,357,32,11424
+2025-06,ORS Sachet,Rehydration,Generic,543,20,10860
+2025-07,Paracetamol 500 mg,Analgesic,Generic,1211,18,21798
+2025-07,Crocin 500 mg,Analgesic,Branded,659,25,16475
+2025-07,Ibuprofen 400 mg,Analgesic,Generic,771,22,16962
+2025-07,Azithromycin 500 mg,Antibiotic,Generic,376,42,15792
+2025-07,Azee 500 mg,Antibiotic,Branded,286,68,19448
+2025-07,Amoxicillin 500 mg,Antibiotic,Generic,464,32,14848
+2025-07,Cetirizine 10 mg,Antihistamine,Generic,792,8,6336
+2025-07,Okacet 10 mg,Antihistamine,Branded,406,14,5684
+2025-07,Amlodipine 5 mg,Antihypertensive,Generic,621,12,7452
+2025-07,Telmisartan 40 mg,Antihypertensive,Generic,498,28,13944
+2025-07,Glycomet 500 mg,Antidiabetic,Branded,528,19,10032
+2025-07,Metformin 500 mg,Antidiabetic,Generic,764,10,7640
+2025-07,Omeprazole 20 mg,Gastrointestinal,Generic,626,16,10016
+2025-07,Pan-D,Gastrointestinal,Branded,357,32,11424
+2025-07,ORS Sachet,Rehydration,Generic,543,20,10860
+2025-08,Paracetamol 500 mg,Analgesic,Generic,1138,18,20484
+2025-08,Crocin 500 mg,Analgesic,Branded,609,25,15225
+2025-08,Ibuprofen 400 mg,Analgesic,Generic,765,22,16830
+2025-08,Azithromycin 500 mg,Antibiotic,Generic,385,42,16170
+2025-08,Azee 500 mg,Antibiotic,Branded,283,68,19244
+2025-08,Amoxicillin 500 mg,Antibiotic,Generic,463,32,14816
+2025-08,Cetirizine 10 mg,Antihistamine,Generic,818,8,6544
+2025-08,Okacet 10 mg,Antihistamine,Branded,400,14,5600
+2025-08,Amlodipine 5 mg,Antihypertensive,Generic,573,12,6876
+2025-08,Telmisartan 40 mg,Antihypertensive,Generic,474,28,13272
+2025-08,Glycomet 500 mg,Antidiabetic,Branded,523,19,9937
+2025-08,Metformin 500 mg,Antidiabetic,Generic,740,10,7400
+2025-08,Omeprazole 20 mg,Gastrointestinal,Generic,607,16,9712
+2025-08,Pan-D,Gastrointestinal,Branded,370,32,11840
+2025-08,ORS Sachet,Rehydration,Generic,564,20,11280
+2025-09,Paracetamol 500 mg,Analgesic,Generic,1048,18,18864
+2025-09,Crocin 500 mg,Analgesic,Branded,609,25,15225
+2025-09,Ibuprofen 400 mg,Analgesic,Generic,678,22,14916
+2025-09,Azithromycin 500 mg,Antibiotic,Generic,362,42,15204
+2025-09,Azee 500 mg,Antibiotic,Branded,267,68,18156
+2025-09,Amoxicillin 500 mg,Antibiotic,Generic,444,32,14208
+2025-09,Cetirizine 10 mg,Antihistamine,Generic,748,8,5984
+2025-09,Okacet 10 mg,Antihistamine,Branded,363,14,5082
+2025-09,Amlodipine 5 mg,Antihypertensive,Generic,574,12,6888
+2025-09,Telmisartan 40 mg,Antihypertensive,Generic,427,28,11956
+2025-09,Glycomet 500 mg,Antidiabetic,Branded,489,19,9291
+2025-09,Metformin 500 mg,Antidiabetic,Generic,683,10,6830
+2025-09,Omeprazole 20 mg,Gastrointestinal,Generic,594,16,9504
+2025-09,Pan-D,Gastrointestinal,Branded,341,32,10912
+2025-09,ORS Sachet,Rehydration,Generic,415,20,8300
+2025-10,Paracetamol 500 mg,Analgesic,Generic,1039,18,18702
+2025-10,Crocin 500 mg,Analgesic,Branded,532,25,13300
+2025-10,Ibuprofen 400 mg,Analgesic,Generic,674,22,14828
+2025-10,Azithromycin 500 mg,Antibiotic,Generic,326,42,13692
+2025-10,Azee 500 mg,Antibiotic,Branded,252,68,17136
+2025-10,Amoxicillin 500 mg,Antibiotic,Generic,425,32,13600
+2025-10,Cetirizine 10 mg,Antihistamine,Generic,737,8,5896
+2025-10,Okacet 10 mg,Antihistamine,Branded,394,14,5516
+2025-10,Amlodipine 5 mg,Antihypertensive,Generic,562,12,6744
+2025-10,Telmisartan 40 mg,Antihypertensive,Generic,455,28,12740
+2025-10,Glycomet 500 mg,Antidiabetic,Branded,498,19,9462
+2025-10,Metformin 500 mg,Antidiabetic,Generic,697,10,6970
+2025-10,Omeprazole 20 mg,Gastrointestinal,Generic,625,16,10000
+2025-10,Pan-D,Gastrointestinal,Branded,341,32,10912
+2025-10,ORS Sachet,Rehydration,Generic,438,20,8760
+2025-11,Paracetamol 500 mg,Analgesic,Generic,1092,18,19656
+2025-11,Crocin 500 mg,Analgesic,Branded,619,25,15475
+2025-11,Ibuprofen 400 mg,Analgesic,Generic,713,22,15686
+2025-11,Azithromycin 500 mg,Antibiotic,Generic,344,42,14448
+2025-11,Azee 500 mg,Antibiotic,Branded,276,68,18768
+2025-11,Amoxicillin 500 mg,Antibiotic,Generic,464,32,14848
+2025-11,Cetirizine 10 mg,Antihistamine,Generic,829,8,6632
+2025-11,Okacet 10 mg,Antihistamine,Branded,400,14,5600
+2025-11,Amlodipine 5 mg,Antihypertensive,Generic,620,12,7440
+2025-11,Telmisartan 40 mg,Antihypertensive,Generic,512,28,14336
+2025-11,Glycomet 500 mg,Antidiabetic,Branded,530,19,10070
+2025-11,Metformin 500 mg,Antidiabetic,Generic,755,10,7550
+2025-11,Omeprazole 20 mg,Gastrointestinal,Generic,654,16,10464
+2025-11,Pan-D,Gastrointestinal,Branded,393,32,12576
+2025-11,ORS Sachet,Rehydration,Generic,473,20,9460
+2025-12,Paracetamol 500 mg,Analgesic,Generic,1122,18,20196
+2025-12,Crocin 500 mg,Analgesic,Branded,612,25,15300
+2025-12,Ibuprofen 400 mg,Analgesic,Generic,736,22,16192
+2025-12,Azithromycin 500 mg,Antibiotic,Generic,374,42,15708
+2025-12,Azee 500 mg,Antibiotic,Branded,295,68,20060
+2025-12,Amoxicillin 500 mg,Antibiotic,Generic,488,32,15616
+2025-12,Cetirizine 10 mg,Antihistamine,Generic,909,8,7272
+2025-12,Okacet 10 mg,Antihistamine,Branded,453,14,6342
+2025-12,Amlodipine 5 mg,Antihypertensive,Generic,672,12,8064
+2025-12,Telmisartan 40 mg,Antihypertensive,Generic,526,28,14728
+2025-12,Glycomet 500 mg,Antidiabetic,Branded,552,19,10488
+2025-12,Metformin 500 mg,Antidiabetic,Generic,804,10,8040
+2025-12,Omeprazole 20 mg,Gastrointestinal,Generic,671,16,10736
+2025-12,Pan-D,Gastrointestinal,Branded,391,32,12512
+2025-12,ORS Sachet,Rehydration,Generic,494,20,9880
