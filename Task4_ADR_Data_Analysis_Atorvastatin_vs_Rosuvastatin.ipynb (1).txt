@@ -1,0 +1,306 @@
+{
+  "cells": [
+    {
+      "cell_type": "markdown",
+      "id": "cdc534d3",
+      "metadata": {
+        "id": "cdc534d3"
+      },
+      "source": [
+        "# Task 4 – Adverse Drug Reaction (ADR) Data Analysis\n",
+        "## Atorvastatin vs Rosuvastatin\n",
+        "\n",
+        "**Drug class:** HMG-CoA reductase inhibitors (statins)  \n",
+        "**Source:** U.S. FDA openFDA Drug Adverse Event API (FAERS).\n",
+        "\n",
+        "### Run this notebook\n",
+        "1. Open this notebook in Google Colab.\n",
+        "2. Choose **Runtime → Run all** and wait for the tables and chart.\n",
+        "3. Download the notebook and generated CSV/PNG files.\n",
+        "4. Upload them to your GitHub repository in a folder named `Task4-ADR-Data-Analysis`.\n",
+        "5. Set Colab sharing to **Anyone with the link – Viewer** and submit that Colab link to VirtualWorks.\n",
+        "\n",
+        "**Important:** FAERS spontaneous reports do not prove that a medicine caused a reaction. Counts are not incidence rates and cannot establish which medicine is safer.\n"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "source": [
+        "from google.colab import drive\n",
+        "drive.mount('/content/drive')"
+      ],
+      "metadata": {
+        "id": "5QsMY9PeYkCx",
+        "outputId": "cad9b73b-bcb7-435d-ea25-eb4fe32d2f0b",
+        "colab": {
+          "base_uri": "https://localhost:8080/",
+          "height": 321
+        }
+      },
+      "id": "5QsMY9PeYkCx",
+      "execution_count": 8,
+      "outputs": [
+        {
+          "output_type": "error",
+          "ename": "MessageError",
+          "evalue": "Error: credential propagation was unsuccessful",
+          "traceback": [
+            "\u001b[0;31m---------------------------------------------------------------------------\u001b[0m",
+            "\u001b[0;31mMessageError\u001b[0m                              Traceback (most recent call last)",
+            "\u001b[0;32m/tmp/ipykernel_744/1408506528.py\u001b[0m in \u001b[0;36m<cell line: 0>\u001b[0;34m()\u001b[0m\n\u001b[1;32m      1\u001b[0m \u001b[0;32mfrom\u001b[0m \u001b[0mgoogle\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mcolab\u001b[0m \u001b[0;32mimport\u001b[0m \u001b[0mdrive\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m----> 2\u001b[0;31m \u001b[0mdrive\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mmount\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m'/content/drive'\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m",
+            "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/google/colab/drive.py\u001b[0m in \u001b[0;36mmount\u001b[0;34m(mountpoint, force_remount, timeout_ms, readonly)\u001b[0m\n\u001b[1;32m     95\u001b[0m \u001b[0;32mdef\u001b[0m \u001b[0mmount\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mmountpoint\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mforce_remount\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0;32mFalse\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mtimeout_ms\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0;36m120000\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mreadonly\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0;32mFalse\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m     96\u001b[0m   \u001b[0;34m\"\"\"Mount your Google Drive at the specified mountpoint path.\"\"\"\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m---> 97\u001b[0;31m   return _mount(\n\u001b[0m\u001b[1;32m     98\u001b[0m       \u001b[0mmountpoint\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m     99\u001b[0m       \u001b[0mforce_remount\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0mforce_remount\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/google/colab/drive.py\u001b[0m in \u001b[0;36m_mount\u001b[0;34m(mountpoint, force_remount, timeout_ms, ephemeral, readonly)\u001b[0m\n\u001b[1;32m    132\u001b[0m   )\n\u001b[1;32m    133\u001b[0m   \u001b[0;32mif\u001b[0m \u001b[0mephemeral\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m--> 134\u001b[0;31m     _message.blocking_request(\n\u001b[0m\u001b[1;32m    135\u001b[0m         \u001b[0;34m'request_auth'\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    136\u001b[0m         \u001b[0mrequest\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0;34m{\u001b[0m\u001b[0;34m'authType'\u001b[0m\u001b[0;34m:\u001b[0m \u001b[0;34m'dfs_ephemeral'\u001b[0m\u001b[0;34m}\u001b[0m\u001b[0;34m,\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/google/colab/_message.py\u001b[0m in \u001b[0;36mblocking_request\u001b[0;34m(request_type, request, timeout_sec, parent)\u001b[0m\n\u001b[1;32m    174\u001b[0m       \u001b[0mrequest_type\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mrequest\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mparent\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0mparent\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mexpect_reply\u001b[0m\u001b[0;34m=\u001b[0m\u001b[0;32mTrue\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    175\u001b[0m   )\n\u001b[0;32m--> 176\u001b[0;31m   \u001b[0;32mreturn\u001b[0m \u001b[0mread_reply_from_input\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mrequest_id\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0mtimeout_sec\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m",
+            "\u001b[0;32m/usr/local/lib/python3.13/dist-packages/google/colab/_message.py\u001b[0m in \u001b[0;36mread_reply_from_input\u001b[0;34m(message_id, timeout_sec)\u001b[0m\n\u001b[1;32m    101\u001b[0m     ):\n\u001b[1;32m    102\u001b[0m       \u001b[0;32mif\u001b[0m \u001b[0;34m'error'\u001b[0m \u001b[0;32min\u001b[0m \u001b[0mreply\u001b[0m\u001b[0;34m:\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0;32m--> 103\u001b[0;31m         \u001b[0;32mraise\u001b[0m \u001b[0mMessageError\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0mreply\u001b[0m\u001b[0;34m[\u001b[0m\u001b[0;34m'error'\u001b[0m\u001b[0;34m]\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[0m\u001b[1;32m    104\u001b[0m       \u001b[0;32mreturn\u001b[0m \u001b[0mreply\u001b[0m\u001b[0;34m.\u001b[0m\u001b[0mget\u001b[0m\u001b[0;34m(\u001b[0m\u001b[0;34m'data'\u001b[0m\u001b[0;34m,\u001b[0m \u001b[0;32mNone\u001b[0m\u001b[0;34m)\u001b[0m\u001b[0;34m\u001b[0m\u001b[0;34m\u001b[0m\u001b[0m\n\u001b[1;32m    105\u001b[0m \u001b[0;34m\u001b[0m\u001b[0m\n",
+            "\u001b[0;31mMessageError\u001b[0m: Error: credential propagation was unsuccessful"
+          ]
+        }
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "c94aee7b",
+      "metadata": {
+        "id": "c94aee7b"
+      },
+      "source": [
+        "## 1. Import libraries and record the collection date"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "1f5a7e41",
+      "metadata": {
+        "id": "1f5a7e41"
+      },
+      "outputs": [],
+      "source": [
+        "import requests\n",
+        "import pandas as pd\n",
+        "import matplotlib.pyplot as plt\n",
+        "from datetime import date\n",
+        "from IPython.display import display, Markdown\n",
+        "\n",
+        "C\n",
+        "COLLECTION_DATE = date.today().isoformat()\n",
+        "BASE_URL = \"https://api.fda.gov/drug/event.json\"\n",
+        "print(\"Data collection date:\", COLLECTION_DATE)\n",
+        "print(\"Source:\", BASE_URL)\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "cfa05baf",
+      "metadata": {
+        "id": "cfa05baf"
+      },
+      "source": [
+        "## 2. Retrieve the top 10 reported reactions\n",
+        "The same API endpoint, search field, count field and limit are used for both medicines. Counts represent reports containing a MedDRA preferred-term reaction; one report may contain multiple reactions and drugs.\n"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "17b54b6d",
+      "metadata": {
+        "id": "17b54b6d"
+      },
+      "outputs": [],
+      "source": [
+        "def get_top_reactions(generic_name):\n",
+        "    params = {\n",
+        "        \"search\": f\"patient.drug.openfda.generic_name:{generic_name}\",\n",
+        "        \"count\": \"patient.reaction.reactionmeddrapt.exact\",\n",
+        "        \"limit\": 10\n",
+        "    }\n",
+        "    response = requests.get(BASE_URL, params=params, timeout=60)\n",
+        "    response.raise_for_status()\n",
+        "    data = response.json()\n",
+        "    results = data.get(\"results\", [])\n",
+        "    if not results:\n",
+        "        raise ValueError(f\"No results returned for {generic_name}. Check the API response.\")\n",
+        "    df = pd.DataFrame(results).rename(columns={\"term\": \"Reported reaction\", \"count\": \"Report count\"})\n",
+        "    df.insert(0, \"Drug\", generic_name.title())\n",
+        "    df[\"Report count\"] = pd.to_numeric(df[\"Report count\"]).astype(int)\n",
+        "    print(f\"API query for {generic_name}: {response.url}\")\n",
+        "    return df\n",
+        "\n",
+        "atorvastatin = get_top_reactions(\"ATORVASTATIN\")\n",
+        "rosuvastatin = get_top_reactions(\"ROSUVASTATIN\")\n",
+        "\n",
+        "print(\"Top 10 – Atorvastatin\")\n",
+        "display(atorvastatin)\n",
+        "print(\"Top 10 – Rosuvastatin\")\n",
+        "display(rosuvastatin)\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "ffde7061",
+      "metadata": {
+        "id": "ffde7061"
+      },
+      "source": [
+        "## 3. Comparison table and chart"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "85fd139d",
+      "metadata": {
+        "id": "85fd139d"
+      },
+      "outputs": [],
+      "source": [
+        "comparison = pd.merge(\n",
+        "    atorvastatin[[\"Reported reaction\", \"Report count\"]].rename(columns={\"Report count\": \"Atorvastatin reports\"}),\n",
+        "    rosuvastatin[[\"Reported reaction\", \"Report count\"]].rename(columns={\"Report count\": \"Rosuvastatin reports\"}),\n",
+        "    on=\"Reported reaction\", how=\"outer\"\n",
+        ").fillna(0)\n",
+        "\n",
+        "comparison[[\"Atorvastatin reports\", \"Rosuvastatin reports\"]] = comparison[\n",
+        "    [\"Atorvastatin reports\", \"Rosuvastatin reports\"]\n",
+        "].astype(int)\n",
+        "display(comparison)\n",
+        "\n",
+        "comparison.to_csv(\"Task4_ADR_Comparison_Table.csv\", index=False)\n",
+        "atorvastatin.to_csv(\"Task4_Atorvastatin_Top10.csv\", index=False)\n",
+        "rosuvastatin.to_csv(\"Task4_Rosuvastatin_Top10.csv\", index=False)\n",
+        "\n",
+        "plot_df = comparison.sort_values(\"Atorvastatin reports\", ascending=True)\n",
+        "fig, ax = plt.subplots(figsize=(11, max(6, len(plot_df) * 0.38)))\n",
+        "y = range(len(plot_df))\n",
+        "h = 0.38\n",
+        "ax.barh([i-h/2 for i in y], plot_df[\"Atorvastatin reports\"], height=h, label=\"Atorvastatin\")\n",
+        "ax.barh([i+h/2 for i in y], plot_df[\"Rosuvastatin reports\"], height=h, label=\"Rosuvastatin\")\n",
+        "ax.set_yticks(list(y))\n",
+        "ax.set_yticklabels(plot_df[\"Reported reaction\"])\n",
+        "ax.set_xlabel(\"Number of reports (FAERS)\")\n",
+        "ax.set_title(\"Top reported reaction terms: Atorvastatin vs Rosuvastatin\")\n",
+        "ax.legend()\n",
+        "ax.grid(axis=\"x\", alpha=0.25)\n",
+        "plt.tight_layout()\n",
+        "plt.savefig(\"Task4_ADR_Comparison_Chart.png\", dpi=200, bbox_inches=\"tight\")\n",
+        "plt.show()\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "66133f45",
+      "metadata": {
+        "id": "66133f45"
+      },
+      "source": [
+        "## 4. Compare reported terms with FDA-approved labels\n",
+        "The lists below are selected adverse-reaction terms described in FDA prescribing information. The check is a simple text match; label wording and MedDRA coding may differ.\n"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "717460df",
+      "metadata": {
+        "id": "717460df"
+      },
+      "outputs": [],
+      "source": [
+        "atorvastatin_label_terms = {\n",
+        "    \"nasopharyngitis\", \"arthralgia\", \"diarrhea\", \"pain in extremity\",\n",
+        "    \"urinary tract infection\", \"dyspepsia\", \"nausea\",\n",
+        "    \"musculoskeletal pain\", \"muscle spasms\", \"myalgia\"\n",
+        "}\n",
+        "rosuvastatin_label_terms = {\n",
+        "    \"headache\", \"nausea\", \"myalgia\", \"asthenia\", \"constipation\",\n",
+        "    \"abdominal pain\", \"dizziness\", \"arthralgia\",\n",
+        "    \"increased blood creatine phosphokinase\", \"proteinuria\", \"hematuria\"\n",
+        "}\n",
+        "\n",
+        "def label_status(term, label_terms):\n",
+        "    return \"Listed / matching term\" if str(term).strip().lower() in label_terms else \"Not found in selected label terms\"\n",
+        "\n",
+        "atorvastatin[\"Label status\"] = atorvastatin[\"Reported reaction\"].apply(lambda x: label_status(x, atorvastatin_label_terms))\n",
+        "rosuvastatin[\"Label status\"] = rosuvastatin[\"Reported reaction\"].apply(lambda x: label_status(x, rosuvastatin_label_terms))\n",
+        "\n",
+        "print(\"Atorvastatin label check\")\n",
+        "display(atorvastatin[[\"Reported reaction\", \"Report count\", \"Label status\"]])\n",
+        "print(\"Rosuvastatin label check\")\n",
+        "display(rosuvastatin[[\"Reported reaction\", \"Report count\", \"Label status\"]])\n",
+        "\n",
+        "atorvastatin.to_csv(\"Task4_Atorvastatin_Top10_with_Label_Check.csv\", index=False)\n",
+        "rosuvastatin.to_csv(\"Task4_Rosuvastatin_Top10_with_Label_Check.csv\", index=False)\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "5a78eb10",
+      "metadata": {
+        "id": "5a78eb10"
+      },
+      "source": [
+        "## 5. Findings and conclusion (4–5 sentences)"
+      ]
+    },
+    {
+      "cell_type": "code",
+      "execution_count": null,
+      "id": "0e4a53fa",
+      "metadata": {
+        "id": "0e4a53fa"
+      },
+      "outputs": [],
+      "source": [
+        "shared = sorted(set(atorvastatin[\"Reported reaction\"].str.lower()) & set(rosuvastatin[\"Reported reaction\"].str.lower()))\n",
+        "a_top = atorvastatin.iloc[0][\"Reported reaction\"]\n",
+        "r_top = rosuvastatin.iloc[0][\"Reported reaction\"]\n",
+        "\n",
+        "conclusion = (\n",
+        "    f\"1. In the openFDA FAERS extraction collected on {COLLECTION_DATE}, the top reaction term in the returned list for atorvastatin was {a_top}, while for rosuvastatin it was {r_top}.\\\\n\"\n",
+        "    f\"2. The two top-10 lists shared {len(shared)} identical term(s): {', '.join(shared) if shared else 'none'}.\\\\n\"\n",
+        "    \"3. Some reported terms may match adverse reactions described in FDA-approved labels, while other terms may not appear in the selected label sections; wording and coding differences should be considered.\\\\n\"\n",
+        "    \"4. These are spontaneous reports, not confirmed adverse drug reactions, unique patients, incidence rates or proof of causation.\\\\n\"\n",
+        "    \"5. Further assessment would require patient history, dose, treatment duration, concomitant medicines, clinical records, duplicate-report review and controlled studies.\"\n",
+        ")\n",
+        "display(Markdown(conclusion))\n",
+        "with open(\"Task4_Conclusion.txt\", \"w\", encoding=\"utf-8\") as f:\n",
+        "    f.write(conclusion)\n"
+      ]
+    },
+    {
+      "cell_type": "markdown",
+      "id": "322cf9f5",
+      "metadata": {
+        "id": "322cf9f5"
+      },
+      "source": [
+        "## 6. Sources and limitations\n",
+        "\n",
+        "- openFDA Drug Adverse Event API: https://api.fda.gov/drug/event.json\n",
+        "- openFDA query syntax: https://open.fda.gov/apis/query-syntax/\n",
+        "- openFDA adverse event overview and responsible-use guidance: https://open.fda.gov/apis/drug/event/\n",
+        "- Atorvastatin FDA prescribing information: https://www.accessdata.fda.gov/drugsatfda_docs/label/2024/200153s009s013s014lbl.pdf\n",
+        "- Rosuvastatin FDA prescribing information: https://www.accessdata.fda.gov/drugsatfda_docs/label/2026/021366s048lbl.pdf\n",
+        "\n",
+        "**Limitations:** FAERS reports may be incomplete, duplicated or influenced by publicity and reporting patterns. One report can list multiple medicines and multiple reactions, so a reaction cannot automatically be attributed to a particular drug. Counts must not be interpreted as incidence, comparative risk or proof of causation.\n",
+        "\n",
+        "**Prepared for:** VirtualWorks – Task 4, Adverse Drug Reaction Data Analysis.\n"
+      ]
+    }
+  ],
+  "metadata": {
+    "colab": {
+      "provenance": []
+    },
+    "kernelspec": {
+      "display_name": "Python 3",
+      "name": "python3"
+    },
+    "language_info": {
+      "name": "python"
+    }
+  },
+  "nbformat": 4,
+  "nbformat_minor": 5
+}
